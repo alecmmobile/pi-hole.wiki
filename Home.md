@@ -1,11 +1,19 @@
-# Pi-hole — Homelab
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/pi-hole.svg" alt="Pi-hole" width="120">
+</p>
 
-Servidor DNS con bloqueo de anuncios/tracking a nivel de red. Todos los dispositivos
-de la LAN que lo usan como DNS resuelven filtrado.
+<h1 align="center">Pi-hole — Homelab</h1>
+
+<p align="center">
+  DNS con bloqueo de anuncios/tracking a nivel de red.<br>
+  Todos los dispositivos de la LAN que lo usan como DNS resuelven filtrado.
+</p>
+
+---
 
 - **Imagen**: `pihole/pihole:2026.07.2` (v6)
-- **Repo de código**: `Homelab-Alec/pi-hole` (GitHub) · `Homelab/pi-hole` (Forgejo)
-- **DNS local**: wildcards `*.pc.lab` → PC, `*.nas.lab` → NAS
+- **Repo de código**: [`Homelab-Alec/pi-hole`](https://github.com/Homelab-Alec/pi-hole) (GitHub) · `Homelab/pi-hole` (Forgejo)
+- **DNS local**: wildcards `*.pc.lab` → PC (`192.168.1.13`), `*.nas.lab` → NAS (`192.168.1.24`)
 
 ## Instancias
 
@@ -19,17 +27,20 @@ Un solo `docker-compose.yml`; cada instancia = un `--env-file` + un `-p` (projec
 
 ## Índice
 
-- [[Arquitectura]] — puertos, red, nomenclatura, diagrama
-- [[Instancias]] — levantar server01 / 02 / 03, carpeta `environments/`
-- [[DNS-local]] — wildcards, `05-wildcards.conf`, excepciones
-- [[Comandos]] — cheatsheet de `docker compose`
-- [[Operacion]] — bootstrap de gravity, `systemd-resolved`, backup, macvlan
-- [[Cloud]] — `PIHOLE_HOST_IP` y open resolver
-- [[Dashy]] — widgets `pi-hole-*-v6`
+| Página | Contenido |
+|---|---|
+| [[Arquitectura]] | Puertos, red, nomenclatura, estructura, diagrama |
+| [[Instancias]] | Levantar server01 / 02 / 03, variables de entorno |
+| [[DNS-local]] | Wildcards, `05-wildcards.conf`, excepciones |
+| [[Comandos]] | Cheatsheet de `docker compose` + diagnóstico |
+| [[Operacion]] | Bootstrap de gravity, `systemd-resolved`, backup, macvlan |
+| [[Cloud]] | `PIHOLE_HOST_IP` y open resolver |
+| [[Dashy]] | Widgets `pi-hole-*-v6`, app password |
 
 ## Quickstart (server01)
 
 ```bash
+cd /opt/docker/pi-hole
 cp .env.example .env
 # editar FTLCONF_webserver_api_password en .env
 cp environments/wildcards.conf.example data/etc-dnsmasq.d/05-wildcards.conf
@@ -37,3 +48,8 @@ docker compose up -d
 ```
 
 Panel: `http://<IP-host>:8080/admin`
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/pi-hole.svg" width="16">
+  <em>Pi-hole® y el logo Vortex son marcas de Pi-hole LLC — uso solo para identificar el servicio.</em>
+</p>
